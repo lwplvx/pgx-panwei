@@ -21,13 +21,13 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/internal/pgio"
-	"github.com/jackc/pgx/v5/internal/pgmock"
-	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/jackc/pgx/v5/pgconn/ctxwatch"
-	"github.com/jackc/pgx/v5/pgproto3"
-	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/lwplvx/pgx-panwei/v5"
+	"github.com/lwplvx/pgx-panwei/v5/internal/pgio"
+	"github.com/lwplvx/pgx-panwei/v5/internal/pgmock"
+	"github.com/lwplvx/pgx-panwei/v5/pgconn"
+	"github.com/lwplvx/pgx-panwei/v5/pgconn/ctxwatch"
+	"github.com/lwplvx/pgx-panwei/v5/pgproto3"
+	"github.com/lwplvx/pgx-panwei/v5/pgtype"
 )
 
 const (
@@ -1394,7 +1394,7 @@ func TestConnExecParamsEmptySQL(t *testing.T) {
 	ensureConnValid(t, pgConn)
 }
 
-// https://github.com/jackc/pgx/issues/859
+// https://github.com/lwplvx/pgx-panwei/issues/859
 func TestResultReaderValuesHaveSameCapacityAsLength(t *testing.T) {
 	t.Parallel()
 
@@ -1423,7 +1423,7 @@ func TestResultReaderValuesHaveSameCapacityAsLength(t *testing.T) {
 	ensureConnValid(t, pgConn)
 }
 
-// https://github.com/jackc/pgx/issues/1987
+// https://github.com/lwplvx/pgx-panwei/issues/1987
 func TestResultReaderReadNil(t *testing.T) {
 	t.Parallel()
 
@@ -1927,7 +1927,7 @@ func TestConnExecBatchPrecanceled(t *testing.T) {
 
 // Without concurrent reading and writing large batches can deadlock.
 //
-// See https://github.com/jackc/pgx/issues/374.
+// See https://github.com/lwplvx/pgx-panwei/issues/374.
 func TestConnExecBatchHuge(t *testing.T) {
 	if testing.Short() {
 		t.Skip("skipping test in short mode.")
@@ -2523,7 +2523,7 @@ func TestConnCopyFromPrecanceled(t *testing.T) {
 	ensureConnValid(t, pgConn)
 }
 
-// https://github.com/jackc/pgx/issues/2364
+// https://github.com/lwplvx/pgx-panwei/issues/2364
 func TestConnCopyFromConnectionTerminated(t *testing.T) {
 	t.Parallel()
 
@@ -2866,7 +2866,7 @@ func TestConnCancelRequest(t *testing.T) {
 	ensureConnValid(t, pgConn)
 }
 
-// https://github.com/jackc/pgx/issues/659
+// https://github.com/lwplvx/pgx-panwei/issues/659
 func TestConnContextCanceledCancelsRunningQueryOnServer(t *testing.T) {
 	t.Parallel()
 
@@ -3002,7 +3002,7 @@ func TestConnCloseWhileCancellableQueryInProgress(t *testing.T) {
 	}
 }
 
-// https://github.com/jackc/pgx/issues/800
+// https://github.com/lwplvx/pgx-panwei/issues/800
 func TestFatalErrorReceivedAfterCommandComplete(t *testing.T) {
 	t.Parallel()
 
@@ -4487,7 +4487,7 @@ func (c *prefixConn) Read(b []byte) (n int, err error) {
 	return c.Conn.Read(b)
 }
 
-// https://github.com/jackc/pgx/issues/1920
+// https://github.com/lwplvx/pgx-panwei/issues/1920
 func TestFatalErrorReceivedInPipelineMode(t *testing.T) {
 	t.Parallel()
 
@@ -4572,7 +4572,7 @@ func TestFatalErrorReceivedInPipelineMode(t *testing.T) {
 	require.Error(t, err)
 }
 
-// https://github.com/jackc/pgx/issues/2470
+// https://github.com/lwplvx/pgx-panwei/issues/2470
 // When the server sends multiple FATAL errors in a single batch (as PgBouncer can do when
 // terminating idle-in-transaction connections), Pipeline.Close() must not panic with
 // "close of closed channel" on cleanupDone. The first FATAL triggers OnPgError which closes
@@ -4871,7 +4871,7 @@ func (h *raceProbeHandler) HandleUnwatchAfterCancel() {}
 //
 // Run with -race to detect the race.
 //
-// Race originally reported in https://github.com/jackc/pgx/pull/2534.
+// Race originally reported in https://github.com/lwplvx/pgx-panwei/pull/2534.
 func TestConnectContextCancelHandlerRace(t *testing.T) {
 	t.Parallel()
 

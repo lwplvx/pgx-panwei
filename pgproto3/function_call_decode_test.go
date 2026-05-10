@@ -3,11 +3,11 @@ package pgproto3_test
 import (
 	"testing"
 
-	"github.com/jackc/pgx/v5/pgproto3"
+	"github.com/lwplvx/pgx-panwei/v5/pgproto3"
 	"github.com/stretchr/testify/require"
 )
 
-// github.com/jackc/pgx/issues/2520
+// github.com/lwplvx/pgx-panwei/issues/2520
 func TestFunctionCallDecodeNegativeArgumentLength(t *testing.T) {
 	t.Parallel()
 

@@ -1,5 +1,5 @@
-[![Go Reference](https://pkg.go.dev/badge/github.com/jackc/pgx/v5.svg)](https://pkg.go.dev/github.com/jackc/pgx/v5)
-[![Build Status](https://github.com/jackc/pgx/actions/workflows/ci.yml/badge.svg)](https://github.com/jackc/pgx/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/lwplvx/pgx-panwei/v5.svg)](https://pkg.go.dev/github.com/lwplvx/pgx-panwei/v5)
+[![Build Status](https://github.com/lwplvx/pgx-panwei/actions/workflows/ci.yml/badge.svg)](https://github.com/lwplvx/pgx-panwei/actions/workflows/ci.yml)
 
 # pgx - PostgreSQL Driver and Toolkit
 
@@ -22,7 +22,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/lwplvx/pgx-panwei/v5"
 )
 
 func main() {
@@ -46,7 +46,7 @@ func main() {
 }
 ```
 
-See the [getting started guide](https://github.com/jackc/pgx/wiki/Getting-started-with-pgx) for more information.
+See the [getting started guide](https://github.com/lwplvx/pgx-panwei/wiki/Getting-started-with-pgx) for more information.
 
 ## Features
 
@@ -118,8 +118,8 @@ pgerrcode contains constants for the PostgreSQL error codes.
 
 ## Adapters for 3rd Party Types
 
-* [github.com/jackc/pgx-gofrs-uuid](https://github.com/jackc/pgx-gofrs-uuid)
-* [github.com/jackc/pgx-shopspring-decimal](https://github.com/jackc/pgx-shopspring-decimal)
+* [github.com/lwplvx/pgx-panwei-gofrs-uuid](https://github.com/lwplvx/pgx-panwei-gofrs-uuid)
+* [github.com/lwplvx/pgx-panwei-shopspring-decimal](https://github.com/lwplvx/pgx-panwei-shopspring-decimal)
 * [github.com/ColeBurch/pgx-govalues-decimal](https://github.com/ColeBurch/pgx-govalues-decimal)
 * [github.com/twpayne/pgx-geos](https://github.com/twpayne/pgx-geos) ([PostGIS](https://postgis.net/) and [GEOS](https://libgeos.org/) via [go-geos](https://github.com/twpayne/go-geos))
 * [github.com/vgarvardt/pgx-google-uuid](https://github.com/vgarvardt/pgx-google-uuid)
@@ -134,11 +134,11 @@ pgerrcode contains constants for the PostgreSQL error codes.
 
 These adapters can be used with the tracelog package.
 
-* [github.com/jackc/pgx-go-kit-log](https://github.com/jackc/pgx-go-kit-log)
-* [github.com/jackc/pgx-log15](https://github.com/jackc/pgx-log15)
-* [github.com/jackc/pgx-logrus](https://github.com/jackc/pgx-logrus)
-* [github.com/jackc/pgx-zap](https://github.com/jackc/pgx-zap)
-* [github.com/jackc/pgx-zerolog](https://github.com/jackc/pgx-zerolog)
+* [github.com/lwplvx/pgx-panwei-go-kit-log](https://github.com/lwplvx/pgx-panwei-go-kit-log)
+* [github.com/lwplvx/pgx-panwei-log15](https://github.com/lwplvx/pgx-panwei-log15)
+* [github.com/lwplvx/pgx-panwei-logrus](https://github.com/lwplvx/pgx-panwei-logrus)
+* [github.com/lwplvx/pgx-panwei-zap](https://github.com/lwplvx/pgx-panwei-zap)
+* [github.com/lwplvx/pgx-panwei-zerolog](https://github.com/lwplvx/pgx-panwei-zerolog)
 * [github.com/mcosta74/pgx-slog](https://github.com/mcosta74/pgx-slog)
 * [github.com/kataras/pgx-golog](https://github.com/kataras/pgx-golog)
 

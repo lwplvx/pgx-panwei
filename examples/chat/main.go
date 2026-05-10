@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/lwplvx/pgx-panwei/v5/pgxpool"
 )
 
 var pool *pgxpool.Pool

@@ -10,9 +10,9 @@ import (
 	"reflect"
 	"testing"
 
-	pgx "github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/jackc/pgx/v5/pgxtest"
+	pgx "github.com/lwplvx/pgx-panwei/v5"
+	"github.com/lwplvx/pgx-panwei/v5/pgtype"
+	"github.com/lwplvx/pgx-panwei/v5/pgxtest"
 	"github.com/stretchr/testify/require"
 )
 
@@ -57,18 +57,18 @@ func TestJSONCodec(t *testing.T) {
 		{Param: []byte(nil), Result: new([]byte), Test: isExpectedEqBytes([]byte(nil))},
 		{Param: nil, Result: new([]byte), Test: isExpectedEqBytes([]byte(nil))},
 
-		// Test sql.Scanner. (https://github.com/jackc/pgx/issues/1418)
+		// Test sql.Scanner. (https://github.com/lwplvx/pgx-panwei/issues/1418)
 		{Param: "42", Result: new(sql.NullInt64), Test: isExpectedEq(sql.NullInt64{Int64: 42, Valid: true})},
 
-		// Test driver.Valuer. (https://github.com/jackc/pgx/issues/1430)
+		// Test driver.Valuer. (https://github.com/lwplvx/pgx-panwei/issues/1430)
 		{Param: sql.NullInt64{Int64: 42, Valid: true}, Result: new(sql.NullInt64), Test: isExpectedEq(sql.NullInt64{Int64: 42, Valid: true})},
 
-		// Test driver.Valuer is used before json.Marshaler (https://github.com/jackc/pgx/issues/1805)
+		// Test driver.Valuer is used before json.Marshaler (https://github.com/lwplvx/pgx-panwei/issues/1805)
 		{Param: Issue1805(7), Result: new(Issue1805), Test: isExpectedEq(Issue1805(7))},
-		// Test driver.Scanner is used before json.Unmarshaler (https://github.com/jackc/pgx/issues/2146)
+		// Test driver.Scanner is used before json.Unmarshaler (https://github.com/lwplvx/pgx-panwei/issues/2146)
 		{Param: Issue2146(7), Result: new(*Issue2146), Test: isPtrExpectedEq(Issue2146(7))},
 
-		// Test driver.Scanner without pointer receiver (https://github.com/jackc/pgx/issues/2204)
+		// Test driver.Scanner without pointer receiver (https://github.com/lwplvx/pgx-panwei/issues/2204)
 		{Param: NonPointerJSONScanner{V: stringPtr("{}")}, Result: NonPointerJSONScanner{V: &str}, Test: func(a any) bool { return str == "{}" }},
 	})
 
@@ -162,7 +162,7 @@ func (i NonPointerJSONScanner) Value() (driver.Value, error) {
 	return i.V, nil
 }
 
-// https://github.com/jackc/pgx/issues/1273#issuecomment-1221414648
+// https://github.com/lwplvx/pgx-panwei/issues/1273#issuecomment-1221414648
 func TestJSONCodecUnmarshalSQLNull(t *testing.T) {
 	defaultConnTestRunner.RunTest(context.Background(), t, func(ctx context.Context, t testing.TB, conn *pgx.Conn) {
 		// Slices are nilified
@@ -204,7 +204,7 @@ func TestJSONCodecUnmarshalSQLNull(t *testing.T) {
 	})
 }
 
-// https://github.com/jackc/pgx/issues/1470
+// https://github.com/lwplvx/pgx-panwei/issues/1470
 func TestJSONCodecPointerToPointerToString(t *testing.T) {
 	defaultConnTestRunner.RunTest(context.Background(), t, func(ctx context.Context, t testing.TB, conn *pgx.Conn) {
 		var s *string
@@ -219,7 +219,7 @@ func TestJSONCodecPointerToPointerToString(t *testing.T) {
 	})
 }
 
-// https://github.com/jackc/pgx/issues/1691
+// https://github.com/lwplvx/pgx-panwei/issues/1691
 func TestJSONCodecPointerToPointerToInt(t *testing.T) {
 	defaultConnTestRunner.RunTest(context.Background(), t, func(ctx context.Context, t testing.TB, conn *pgx.Conn) {
 		n := 44
@@ -230,7 +230,7 @@ func TestJSONCodecPointerToPointerToInt(t *testing.T) {
 	})
 }
 
-// https://github.com/jackc/pgx/issues/1691
+// https://github.com/lwplvx/pgx-panwei/issues/1691
 func TestJSONCodecPointerToPointerToStruct(t *testing.T) {
 	defaultConnTestRunner.RunTest(context.Background(), t, func(ctx context.Context, t testing.TB, conn *pgx.Conn) {
 		type ImageSize struct {
@@ -272,7 +272,7 @@ func (t ChildIssue1681) MarshalJSON() ([]byte, error) {
 	return []byte(`{"someVal": false}`), nil
 }
 
-// https://github.com/jackc/pgx/issues/1681
+// https://github.com/lwplvx/pgx-panwei/issues/1681
 func TestJSONCodecEncodeJSONMarshalerThatCanBeWrapped(t *testing.T) {
 	skipCockroachDB(t, "CockroachDB treats json as jsonb. This causes it to format differently than PostgreSQL.")
 
@@ -367,7 +367,7 @@ func (f SQLScannerFunc) Scan(src any) error {
 	return f(src)
 }
 
-// https://github.com/jackc/pgx/issues/2403#issuecomment-3480454865
+// https://github.com/lwplvx/pgx-panwei/issues/2403#issuecomment-3480454865
 //
 // Previously, when scanning a json/jsonb value into a sql.Scanner via database/sql the source value was a []byte.
 // However, when scanning into a sql.Scanner via pgx the source value was a string. This test ensures that the source

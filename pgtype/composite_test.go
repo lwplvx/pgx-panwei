@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"testing"
 
-	pgx "github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgtype"
+	pgx "github.com/lwplvx/pgx-panwei/v5"
+	"github.com/lwplvx/pgx-panwei/v5/pgtype"
 	"github.com/stretchr/testify/require"
 )
 
@@ -68,7 +68,7 @@ func (s stringerInt32) String() string {
 	}
 }
 
-// https://github.com/jackc/pgx/discussions/2527
+// https://github.com/lwplvx/pgx-panwei/discussions/2527
 func TestCompositeCodecTranscodeWithStringerInt(t *testing.T) {
 	defaultConnTestRunner.RunTest(context.Background(), t, func(ctx context.Context, t testing.TB, conn *pgx.Conn) {
 		_, err := conn.Exec(ctx, `drop type if exists ct_stringer_test;
@@ -255,7 +255,7 @@ func (p *parent) ScanIndex(i int) any {
 	}
 }
 
-// https://github.com/jackc/pgx/issues/2453
+// https://github.com/lwplvx/pgx-panwei/issues/2453
 func TestCompositeCodecTranscodeStructWithNilPointer(t *testing.T) {
 	defaultConnTestRunner.RunTest(context.Background(), t, func(ctx context.Context, t testing.TB, conn *pgx.Conn) {
 		skipCockroachDB(t, "Server does not support nested composite types")
@@ -334,7 +334,7 @@ func (p *parentWithSlice) ScanIndex(i int) any {
 	}
 }
 
-// https://github.com/jackc/pgx/issues/2453
+// https://github.com/lwplvx/pgx-panwei/issues/2453
 func TestCompositeCodecTranscodeStructWithSliceOfNilPointer(t *testing.T) {
 	defaultConnTestRunner.RunTest(context.Background(), t, func(ctx context.Context, t testing.TB, conn *pgx.Conn) {
 		skipCockroachDB(t, "Server does not support nested composite types")
@@ -419,7 +419,7 @@ create type point3d as (
 // Test for composite type from table instead of create type. Table types have system / hidden columns like tableoid,
 // cmax, xmax, etc. These are not included when sending or receiving composite types.
 //
-// https://github.com/jackc/pgx/issues/1576
+// https://github.com/lwplvx/pgx-panwei/issues/1576
 func TestCompositeCodecTranscodeStructWrapperForTable(t *testing.T) {
 	skipCockroachDB(t, "Server does not support composite types from table definitions")
 

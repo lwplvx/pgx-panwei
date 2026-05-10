@@ -20,8 +20,8 @@ import (
 
 	"github.com/jackc/pgpassfile"
 	"github.com/jackc/pgservicefile"
-	"github.com/jackc/pgx/v5/pgconn/ctxwatch"
-	"github.com/jackc/pgx/v5/pgproto3"
+	"github.com/lwplvx/pgx-panwei/v5/pgconn/ctxwatch"
+	"github.com/lwplvx/pgx-panwei/v5/pgproto3"
 )
 
 type (

@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/internal/faultyconn"
-	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/jackc/pgx/v5/pgproto3"
-	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/jackc/pgx/v5/pgxtest"
+	"github.com/lwplvx/pgx-panwei/v5"
+	"github.com/lwplvx/pgx-panwei/v5/internal/faultyconn"
+	"github.com/lwplvx/pgx-panwei/v5/pgconn"
+	"github.com/lwplvx/pgx-panwei/v5/pgproto3"
+	"github.com/lwplvx/pgx-panwei/v5/pgtype"
+	"github.com/lwplvx/pgx-panwei/v5/pgxtest"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -469,7 +469,7 @@ func TestPrepare(t *testing.T) {
 	}
 }
 
-// https://github.com/jackc/pgx/issues/2223
+// https://github.com/lwplvx/pgx-panwei/issues/2223
 func TestPrepareHandlesTimeoutBetweenParseAndDescribe(t *testing.T) {
 	// Not parallel because it is a timing sensitive test.
 
@@ -616,7 +616,7 @@ func TestPrepareWithDigestedName(t *testing.T) {
 	})
 }
 
-// https://github.com/jackc/pgx/pull/1795
+// https://github.com/lwplvx/pgx-panwei/pull/1795
 func TestDeallocateInAbortedTransaction(t *testing.T) {
 	t.Parallel()
 
@@ -1527,7 +1527,7 @@ func TestStmtCacheInvalidationTxWithBatch(t *testing.T) {
 	ensureConnValid(t, conn)
 }
 
-// https://github.com/jackc/pgx/issues/2442
+// https://github.com/lwplvx/pgx-panwei/issues/2442
 func TestStmtCacheInvalidationExec(t *testing.T) {
 	ctx := context.Background()
 
@@ -1620,7 +1620,7 @@ func TestRawValuesUnderlyingMemoryReused(t *testing.T) {
 	})
 }
 
-// https://github.com/jackc/pgx/issues/1847
+// https://github.com/lwplvx/pgx-panwei/issues/1847
 func TestConnDeallocateInvalidatedCachedStatementsWhenCanceled(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Second)
 	defer cancel()
@@ -1651,7 +1651,7 @@ func TestConnDeallocateInvalidatedCachedStatementsWhenCanceled(t *testing.T) {
 	})
 }
 
-// https://github.com/jackc/pgx/issues/1847
+// https://github.com/lwplvx/pgx-panwei/issues/1847
 func TestConnDeallocateInvalidatedCachedStatementsInTransactionWithBatch(t *testing.T) {
 	t.Parallel()
 

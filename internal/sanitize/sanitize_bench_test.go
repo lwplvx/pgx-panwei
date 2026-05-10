@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jackc/pgx/v5/internal/sanitize"
+	"github.com/lwplvx/pgx-panwei/v5/internal/sanitize"
 )
 
 var benchmarkSanitizeResult string

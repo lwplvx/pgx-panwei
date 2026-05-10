@@ -19,12 +19,12 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/jackc/pgx/v5/stdlib"
-	"github.com/jackc/pgx/v5/tracelog"
+	"github.com/lwplvx/pgx-panwei/v5"
+	"github.com/lwplvx/pgx-panwei/v5/pgconn"
+	"github.com/lwplvx/pgx-panwei/v5/pgtype"
+	"github.com/lwplvx/pgx-panwei/v5/pgxpool"
+	"github.com/lwplvx/pgx-panwei/v5/stdlib"
+	"github.com/lwplvx/pgx-panwei/v5/tracelog"
 )
 
 func openDB(t testing.TB, opts ...stdlib.OptionOpenDB) *sql.DB {
@@ -420,7 +420,7 @@ func TestConnConcurrency(t *testing.T) {
 	})
 }
 
-// https://github.com/jackc/pgx/issues/781
+// https://github.com/lwplvx/pgx-panwei/issues/781
 func TestConnQueryDifferentScanPlansIssue781(t *testing.T) {
 	testWithAllQueryExecModes(t, func(t *testing.T, db *sql.DB) {
 		var s string
@@ -797,8 +797,8 @@ func TestConnPrepareContextSuccess(t *testing.T) {
 	})
 }
 
-// https://github.com/jackc/pgx/issues/1753#issuecomment-1746033281
-// https://github.com/jackc/pgx/issues/1754#issuecomment-1752004634
+// https://github.com/lwplvx/pgx-panwei/issues/1753#issuecomment-1746033281
+// https://github.com/lwplvx/pgx-panwei/issues/1754#issuecomment-1752004634
 func TestConnMultiplePrepareAndDeallocate(t *testing.T) {
 	testWithAllQueryExecModes(t, func(t *testing.T, db *sql.DB) {
 		skipCockroachDB(t, db, "Server does not support pg_prepared_statements")
@@ -1116,7 +1116,7 @@ func TestQueryLifeCycle(t *testing.T) {
 	})
 }
 
-// https://github.com/jackc/pgx/issues/409
+// https://github.com/lwplvx/pgx-panwei/issues/409
 func TestScanJSONIntoJSONRawMessage(t *testing.T) {
 	testWithAllQueryExecModes(t, func(t *testing.T, db *sql.DB) {
 		var msg json.RawMessage
@@ -1171,7 +1171,7 @@ func TestRegisterConnConfig(t *testing.T) {
 	assert.Equal(t, "select 1", l.data["sql"])
 }
 
-// https://github.com/jackc/pgx/issues/958
+// https://github.com/lwplvx/pgx-panwei/issues/958
 func TestConnQueryRowConstraintErrors(t *testing.T) {
 	testWithAllQueryExecModes(t, func(t *testing.T, db *sql.DB) {
 		skipPostgreSQLVersionLessThan(t, db, 11)
@@ -1397,7 +1397,7 @@ func TestOptionShouldPing_HookCalledOnReuse(t *testing.T) {
 	require.True(t, hookCalled, "hook should be called on reuse")
 }
 
-// https://github.com/jackc/pgx/pull/2481
+// https://github.com/lwplvx/pgx-panwei/pull/2481
 func TestOpenTransactionsDiscarded(t *testing.T) {
 	db := openDB(t)
 	defer closeDB(t, db)

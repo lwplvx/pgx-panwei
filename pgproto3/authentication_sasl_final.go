@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/jackc/pgx/v5/internal/pgio"
+	"github.com/lwplvx/pgx-panwei/v5/internal/pgio"
 )
 
 // AuthenticationSASLFinal is a message sent from the backend indicating a SASL authentication has completed.

@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jackc/pgx/v5/pgconn"
+	"github.com/lwplvx/pgx-panwei/v5/pgconn"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -799,7 +799,7 @@ func TestParseConfigKVTrailingBackslash(t *testing.T) {
 	assert.Contains(t, err.Error(), "invalid backslash")
 }
 
-// https://github.com/jackc/pgx/issues/2284
+// https://github.com/lwplvx/pgx-panwei/issues/2284
 // Multiple trailing spaces and trailing spaces after quoted values must be
 // accepted as valid keyword/value connection strings.
 func TestParseConfigKVTrailingWhitespace(t *testing.T) {

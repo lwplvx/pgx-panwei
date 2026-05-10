@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/lwplvx/pgx-panwei/v5/pgconn"
+	"github.com/lwplvx/pgx-panwei/v5/pgtype"
 )
 
 // Rows is the result set returned from [Conn.Query]. Rows must be closed before
@@ -189,7 +189,7 @@ func (rows *baseRows) Close() {
 	// Zero references to other memory allocations. This allows them to be GC'd even when the Rows still referenced. In
 	// particular, when using pgxpool GC could be delayed as pgxpool.poolRows are allocated in large slices.
 	//
-	// https://github.com/jackc/pgx/pull/2269
+	// https://github.com/lwplvx/pgx-panwei/pull/2269
 	rows.values = nil
 	rows.scanPlans = nil
 	rows.scanTypes = nil

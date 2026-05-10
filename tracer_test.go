@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxtest"
+	"github.com/lwplvx/pgx-panwei/v5"
+	"github.com/lwplvx/pgx-panwei/v5/pgxtest"
 	"github.com/stretchr/testify/require"
 )
 
@@ -569,7 +569,7 @@ func TestTraceConnect(t *testing.T) {
 
 // Ensure tracer runs within a transaction.
 //
-// https://github.com/jackc/pgx/issues/2304
+// https://github.com/lwplvx/pgx-panwei/issues/2304
 func TestTraceWithinTx(t *testing.T) {
 	t.Parallel()
 

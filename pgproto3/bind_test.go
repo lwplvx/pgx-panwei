@@ -3,11 +3,11 @@ package pgproto3_test
 import (
 	"testing"
 
-	"github.com/jackc/pgx/v5/pgproto3"
+	"github.com/lwplvx/pgx-panwei/v5/pgproto3"
 	"github.com/stretchr/testify/require"
 )
 
-// https://github.com/jackc/pgx/issues/2519
+// https://github.com/lwplvx/pgx-panwei/issues/2519
 func TestBindDecodeNegativeParameterLength(t *testing.T) {
 	t.Parallel()
 

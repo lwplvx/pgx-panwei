@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/jackc/pgx/v5/pgxtest"
+	"github.com/lwplvx/pgx-panwei/v5/pgtype"
+	"github.com/lwplvx/pgx-panwei/v5/pgxtest"
 )
 
 func TestBoolCodec(t *testing.T) {

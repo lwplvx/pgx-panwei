@@ -388,7 +388,7 @@ Thanks to Paul Gerste for reporting this issue.
 ## Merged Packages
 
 `github.com/jackc/pgtype`, `github.com/jackc/pgconn`, and `github.com/jackc/pgproto3` are now included in the main
-`github.com/jackc/pgx` repository. Previously there was confusion as to where issues should be reported, additional
+`github.com/lwplvx/pgx-panwei` repository. Previously there was confusion as to where issues should be reported, additional
 release work due to releasing multiple packages, and less clear changelogs.
 
 ## pgconn
@@ -488,7 +488,7 @@ This matches the convention set by `database/sql`. In addition, for comparable t
 ### 3rd Party Type Integrations
 
 * Extracted integrations with https://github.com/shopspring/decimal and https://github.com/gofrs/uuid to
-  https://github.com/jackc/pgx-shopspring-decimal and https://github.com/jackc/pgx-gofrs-uuid respectively. This trims
+  https://github.com/lwplvx/pgx-panwei-shopspring-decimal and https://github.com/lwplvx/pgx-panwei-gofrs-uuid respectively. This trims
   the pgx dependency tree.
 
 ### Other Changes

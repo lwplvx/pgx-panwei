@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/lwplvx/pgx-panwei/v5/pgxpool"
 	"github.com/stretchr/testify/require"
 )
 

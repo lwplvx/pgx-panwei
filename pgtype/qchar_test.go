@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/jackc/pgx/v5/pgxtest"
+	"github.com/lwplvx/pgx-panwei/v5/pgxtest"
 )
 
 func TestQcharTranscode(t *testing.T) {

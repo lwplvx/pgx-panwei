@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/jackc/pgx/v5/pgxtest"
+	"github.com/lwplvx/pgx-panwei/v5"
+	"github.com/lwplvx/pgx-panwei/v5/pgxpool"
+	"github.com/lwplvx/pgx-panwei/v5/pgxtest"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -246,7 +246,7 @@ func TestPoolAcquireChecksIdleConnsWithShouldPing(t *testing.T) {
 	c.Release()
 }
 
-// https://github.com/jackc/pgx/issues/2379
+// https://github.com/lwplvx/pgx-panwei/issues/2379
 func TestPoolAcquireWithMaxConnsEqualsMaxInt32(t *testing.T) {
 	t.Parallel()
 
@@ -818,7 +818,7 @@ func TestPoolQueryRow(t *testing.T) {
 	assert.EqualValues(t, 1, stats.TotalConns())
 }
 
-// https://github.com/jackc/pgx/issues/677
+// https://github.com/lwplvx/pgx-panwei/issues/677
 func TestPoolQueryRowErrNoRows(t *testing.T) {
 	t.Parallel()
 
@@ -833,7 +833,7 @@ func TestPoolQueryRowErrNoRows(t *testing.T) {
 	require.Equal(t, pgx.ErrNoRows, err)
 }
 
-// https://github.com/jackc/pgx/issues/1628
+// https://github.com/lwplvx/pgx-panwei/issues/1628
 func TestPoolQueryRowScanPanicReleasesConnection(t *testing.T) {
 	t.Parallel()
 

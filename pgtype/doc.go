@@ -70,7 +70,7 @@ See example_custom_type_test.go for an example of a custom type for the PostgreS
 
 Sometimes pgx supports a PostgreSQL type such as numeric but the Go type is in an external package that does not have
 pgx support such as github.com/shopspring/decimal. These types can be registered with pgtype with custom conversion
-logic. See https://github.com/jackc/pgx-shopspring-decimal and https://github.com/jackc/pgx-gofrs-uuid for example
+logic. See https://github.com/lwplvx/pgx-panwei-shopspring-decimal and https://github.com/lwplvx/pgx-panwei-gofrs-uuid for example
 integrations.
 
 New PostgreSQL Type Support
@@ -79,7 +79,7 @@ pgtype uses the PostgreSQL OID to determine how to encode or decode a value. pgt
 and enum types. However, any type created in PostgreSQL with CREATE TYPE will receive a new OID. This means that the OID
 of each new PostgreSQL type must be registered for pgtype to handle values of that type with the correct [Codec].
 
-The [github.com/jackc/pgx/v5.Conn.LoadType] method can return a [*Type] for array, composite, domain, and enum types by
+The [github.com/lwplvx/pgx-panwei/v5.Conn.LoadType] method can return a [*Type] for array, composite, domain, and enum types by
 inspecting the database metadata. This [*Type] can then be registered with [Map.RegisterType].
 
 For example, the following function could be called after a connection is established:
@@ -178,7 +178,7 @@ the [Codec] (see [TryFindUnderlyingTypeScanPlan]).
 These plan wrappers are contained in [Map.TryWrapScanPlanFuncs]. By default these contain shared logic to handle renamed
 types, pointers to pointers, slices, composite types, etc. Additional plan wrappers can be added to seamlessly integrate
 types that do not support pgx directly. For example, the before mentioned
-https://github.com/jackc/pgx-shopspring-decimal package detects decimal.Decimal values, wraps them in something
+https://github.com/lwplvx/pgx-panwei-shopspring-decimal package detects decimal.Decimal values, wraps them in something
 implementing [NumericScanner] and passes that to the [Codec].
 
 [Map.Scan] and [Map.Encode] are convenience methods that wrap [Map.PlanScan] and [Map.PlanEncode].  Determining how to scan or
@@ -187,7 +187,7 @@ internally separated.
 
 Reducing Compiled Binary Size
 
-[github.com/jackc/pgx/v5.QueryExecModeExec] and [github.com/jackc/pgx/v5.QueryExecModeSimpleProtocol] require the default
+[github.com/lwplvx/pgx-panwei/v5.QueryExecModeExec] and [github.com/lwplvx/pgx-panwei/v5.QueryExecModeSimpleProtocol] require the default
 PostgreSQL type to be registered for each Go type used as a query parameter. By default pgx does this for all supported
 types and their array variants. If an application does not use those query execution modes or manually registers the default
 PostgreSQL type for the types it uses as query parameters it can use the build tag nopgxregisterdefaulttypes. This omits

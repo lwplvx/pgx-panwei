@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jackc/pgx/v5/pgconn/internal/bgreader"
+	"github.com/lwplvx/pgx-panwei/v5/pgconn/internal/bgreader"
 	"github.com/stretchr/testify/require"
 )
 

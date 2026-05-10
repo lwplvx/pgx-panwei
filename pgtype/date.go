@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/jackc/pgx/v5/internal/pgio"
+	"github.com/lwplvx/pgx-panwei/v5/internal/pgio"
 )
 
 type DateScanner interface {
